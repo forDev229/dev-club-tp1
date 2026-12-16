@@ -1,6 +1,6 @@
 Compte-rendu de refactorisation JavaScript — Odjo Camel
 
-Lien du dépôt : 
+Lien du dépôt : https://github.com/forDev229/dev-club-tp1.git
 
 1- Méthode suivie
     - Lire attentivement le code en entier et executer le code dans le navigateur  pour savoir ce que ça donne et  les fonctionnalités existantes.  
@@ -11,4 +11,8 @@ Lien du dépôt :
 
 3- Choix de refactorisation
     - Modification des noms des variables et fonctions 
-        . trucs -> demandes
+    - Découpage des fonctions longues  en petites fonctions précises
+    - Sécurisation du rendu DOM
+
+4- Problèmes rencontrés
+    - J'ai du mal à pouvoir faire séparation du code en fichier .js distincts avec import et export

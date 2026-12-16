@@ -79,18 +79,6 @@
     let conteneurResultats = document.getElementById("resultats");
     let filtre = document.getElementById("filtre");
     let retour = document.getElementById("retour");
-
-    function obtenirDemandesFiltrees (t) {
-      conteneurResultats.innerHTML = "";
-      let choix = filtre.value;
-      let liste = demandes.filter(function(t) {
-        if (choix === "Toutes") return true;
-        return t.categorie === choix;
-      });
-      if (liste.length === 0) {
-        conteneurResultats.textContent = "Aucune demande dans cette catégorie.";
-      }
-    }
  
 
    // 1. Filtrer les données
