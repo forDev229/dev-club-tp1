@@ -81,7 +81,7 @@
     let filtre = document.getElementById("filtre");
     let retour = document.getElementById("retour");
 
-    function afficherDemandes() {
+    function obtenirDemandesFiltrees (t) {
       conteneurResultats.innerHTML = "";
       let choix = filtre.value;
       let liste = demandes.filter(function(t) {
@@ -91,31 +91,65 @@
       if (liste.length === 0) {
         conteneurResultats.textContent = "Aucune demande dans cette catégorie.";
       }
-      liste.forEach(function(t) {
-        let article = document.createElement("article");
-        article.className = "carte";
-          const paragraphe = document.createElement("p");
-          article.appendChild(paragraphe);
-          const strong = document.createElement("strong");
-          strong.textContent = t.nom;
-          let texte = document.createTextNode(" — " + t.categorie); 
-          paragraphe.appendChild(strong);
-          paragraphe.appendChild(texte);
-          const paragraphe2 = document.createElement("p");
-          paragraphe2.textContent = t.description;
-          article.appendChild(paragraphe2);
-          const paragraphe3 = document.createElement("p");
-          paragraphe3.className = "petit";
-          paragraphe3.textContent = "Priorité : " + t.priorite + " | Statut : " + t.statut + " | Contact : " + t.mail;
-          article.appendChild(paragraphe3);
-          const bouton = document.createElement("button");
-          bouton.textContent = "Marquer comme traitée";
-          bouton.addEventListener("click", () => 
-                marquerCommeTraitee(t.id));
-          article.appendChild(bouton);
-        conteneurResultats.appendChild(article);
-      });
     }
+ 
+
+   // 1. Filtrer les données
+function obtenirDemandesFiltrees() {
+  const choix = filtre.value;
+  return demandes.filter(function(demande) {
+    if (choix === "Toutes") return true;
+    return demande.categorie === choix;
+  });
+}
+
+// 2. Construire l'élément HTML d'une carte
+function creerCarteDemande(demande) {
+  const article = document.createElement("article");
+  article.className = "carte";
+
+  const paragraphe = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = demande.nom;
+  const texte = document.createTextNode(" — " + demande.categorie);
+  paragraphe.appendChild(strong);
+  paragraphe.appendChild(texte);
+  article.appendChild(paragraphe);
+
+  const paragraphe2 = document.createElement("p");
+  paragraphe2.textContent = demande.description;
+  article.appendChild(paragraphe2);
+
+  const paragraphe3 = document.createElement("p");
+  paragraphe3.className = "petit";
+  paragraphe3.textContent ="Priorité : " + demande.priorite +" | Statut : " + demande.statut +" | Contact : " + demande.mail;
+  article.appendChild(paragraphe3);
+
+  const bouton = document.createElement("button");
+  bouton.textContent = "Marquer comme traitée";
+  bouton.addEventListener("click", () => marquerCommeTraitee(demande.id));
+  article.appendChild(bouton);
+
+  return article;
+}
+
+// 3. Orchestrer l'affichage
+function afficherDemandes() {
+  conteneurResultats.innerHTML = "";
+  const liste = obtenirDemandesFiltrees();
+
+  if (liste.length === 0) {
+    conteneurResultats.textContent = "Aucune demande dans cette catégorie.";
+    return;
+  }
+
+  liste.forEach(function(demande) {
+    const carte = creerCarteDemande(demande);
+    conteneurResultats.appendChild(carte);
+  });
+}
+
+   
 
     function marquerCommeTraitee(id) {
       let trouve = demandes.find(function(t) { return t.id === id; });
