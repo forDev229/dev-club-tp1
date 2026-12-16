@@ -110,9 +110,8 @@
           article.appendChild(paragraphe3);
           const bouton = document.createElement("button");
           bouton.textContent = "Marquer comme traitée";
-          bouton.onclick = function() {
-            marquerCommeTraitee(t.id);
-          };
+          bouton.addEventListener("click", () => 
+                marquerCommeTraitee(t.id));
           article.appendChild(bouton);
         conteneurResultats.appendChild(article);
       });
